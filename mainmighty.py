@@ -30,9 +30,9 @@ class MightyBot(commands.Bot):
     def __init__(self):
         super().__init__(
             command_prefix="no",
-            intents = discord.Intents.default()
-            intents.message_content = True
-            intents.dm_messages = True
+            intents = discord.Intents.default(),
+            intents.message_content = True,
+            intents.dm_messages = True,
     async def setup_hook(self):
         # Connect to Wynncraft API
         self.api = await WynnAPI.api()
