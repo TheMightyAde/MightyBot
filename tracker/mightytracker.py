@@ -1,12 +1,13 @@
 import asyncio
-from APIs.wynnapi import WynnAPI 
+from APIs.wynnapi import WynnAPI
+import json
 
 guilds = ['ESI', 'BFS']
 
 async def track_guild(wynn, guild):
-    g_data = await wynn.get_guild(guild)
+    g_data = wynn.get_guild(guild)
     if g_data is None:
-        raise ValueError(f'{guild} Data has returned as None')
+        raise ValueError(f'{guild} Data has returned as None. Or I ran out of keys')
     ranks = g_data['members']
     members = []
     for rank in ranks:

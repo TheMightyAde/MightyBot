@@ -10,3 +10,5 @@ lib64
 pyvenv.cfg
 APIs/__pycache__
 tracker/__pycache__
+wynn_online.db
+

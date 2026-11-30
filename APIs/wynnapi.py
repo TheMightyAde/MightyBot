@@ -63,6 +63,7 @@ class WynnAPI:
     async def request(self, url):
         """
         Sends a request and rotates API keys when rate-limited.
+        Everything is a JSON file
         """
 
         for _ in range(len(self.tokens)):
@@ -103,7 +104,18 @@ class WynnAPI:
         """
         url = f"{self.url}/guild/{guild_uuid}"
         return await self.request(url)
+    
+    async def online_players(self):
+        """
+        Obtains all active players on Wynncraft
+        """
+        url = f"{self.url}/player"
+        return await self.request(url)
 
     async def get_character(self, username: str, character: str):
+        """
+        Returns a players Character
+        character = UUID
+        """
         url = f"{self.url}/player/{username}/characters/{character}"
         return await self.request(url)
