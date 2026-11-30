@@ -25,14 +25,16 @@ COGS = [
     "commands.mightyai",
 ]
 
-
 class MightyBot(commands.Bot):
     def __init__(self):
+        intents = dc.Intents.default()
+        intents.message_content = True
+        intents.dm_messages = True
+
         super().__init__(
             command_prefix="no",
-            intents = discord.Intents.default(),
-            intents.message_content = True,
-            intents.dm_messages = True,
+            intents=intents,
+        )
     async def setup_hook(self):
         # Connect to Wynncraft API
         self.api = await WynnAPI.api()
@@ -57,10 +59,6 @@ class MightyBot(commands.Bot):
             await self.api.close()
 
         await super().close()
-    @app_commands.allowed_contexts(
-        guilds=True,
-        dms = True, # works in dms now :D
-        private_channels = True
 
 bot = MightyBot()
 
