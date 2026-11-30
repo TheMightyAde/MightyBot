@@ -194,6 +194,28 @@ class wynncraft(commands.Cog):
                 f"Also `{type(e).__name__}: {e}`"
             )
 
+    @app_commands.command(
+        name = "players_guild",
+        description = "Returns the name of the guild the player is in"
+    )
+    async def players_guild(self, interaction: dc.Interaction, username: str):
+        try:
+            await interaction.response.defer()
+
+            data = await self.api.get_player(username)
+
+            if data is None:
+                await interaction.followup.send(f"The player, {username} does not exist")
+                return
+
+            data = data['guild']
+            if data is None:
+                await interaction.followup.send(f"{username} has no guilds detected")
+                return
+
+            await interaction.followup.send(f"{username} is in {data['name']} ({data['prefix']}) as a {data['rank']}")
+        except Exception as e:
+            await interaction.followup.send(f'ERROR: {e}, DM TheMightyAde')
 
 async def setup(bot):
     await bot.add_cog(wynncraft(bot))

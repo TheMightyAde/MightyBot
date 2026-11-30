@@ -4,6 +4,7 @@ from pathlib import Path
 
 import discord as dc
 from discord.ext import commands
+from discord import app_commands
 from dotenv import load_dotenv
 import aiohttp
 
@@ -32,8 +33,14 @@ class MightyBot(commands.Bot):
         intents.dm_messages = True
 
         super().__init__(
-            command_prefix="no",
+            command_prefix=commands.when_mentioned,
             intents=intents,
+            allowed_contexts=app_commands.AppCommandContext(
+                guild=True, dm_channel=True, private_channel=True
+            ),
+            allowed_installs=app_commands.AppInstallationType(
+                guild=True, user=True
+            ),
         )
     async def setup_hook(self):
         # Connect to Wynncraft API
@@ -60,7 +67,16 @@ class MightyBot(commands.Bot):
 
         await super().close()
 
+
+
 bot = MightyBot()
+
+# Example command
+
+@bot.tree.command(name="ping", description = "gives useless ping")
+@app_commands.allowed_contexts(guilds=True, dms=True, private_channels=True)
+async def ping(interaction: dc.Interaction):
+    await interaction.response.send_message("O-oh, I-I  uh. between 1 and 10000000ms")
 
 if __name__ == "__main__":
     bot.run(TOKEN)
