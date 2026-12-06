@@ -13,7 +13,7 @@ else
 fi
 
 # Create the model (change 'mightybot' to your preferred name)
-ollama create mightybot -f Modelfile
+ollama create mightybot -f Modelfile.txt
 
 # Prompt to run the model
 printf "Run your model? (y/n): "
