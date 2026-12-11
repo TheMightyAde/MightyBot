@@ -20,7 +20,7 @@ async def get_online_members(wynn):
     if o_json is None:
         raise Exception("Wynncraft Data returned as None.")
 
-    current_time = int(time.time())  # Avoid overwriting the 'time' module
+    current_time = int(time.monotonic())  # It is immune to changes
     output_path = db_dir / f"{current_time}.json"
 
     with output_path.open("w", encoding="utf-8") as f:
@@ -28,21 +28,27 @@ async def get_online_members(wynn):
 
     cutoff_time = current_time - (8 * 86400) # 8 days (Tracker will only show a week)
 
-    for file_path in db_dir.iterdir():
+    for file_path in db_dir.glob("*.json"):
         if file_path.is_file() and file_path.stat().st_mtime < cutoff_time:
             file_path.unlink()
 
 async def main():
-    """Runs every 5 minutes due to API key rate limits."""
-    while True:
+    """
+    Runs every 5 minutes due to API key rate limits.
+    """
+    interval = 300
+    while True:    
+    start_time = time.monotonic()
         try:
             wynn = await WynnAPI.api()
+            
             await get_online_members(wynn)
         except Exception as e:
             print("Error Collecting Data")
             print(e)
         finally:
-            await asyncio.sleep(300)  # 5 minutes refresh rate
+            elapsed_time = start_time - time.monotonic()
+            await asyncio.sleep(interval - elapsed_time)  # 5 minutes refresh rate
 
 
 if __name__ == "__main__":
