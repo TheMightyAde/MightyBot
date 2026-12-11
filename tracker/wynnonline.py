@@ -3,6 +3,7 @@ import asyncio
 import json
 from pathlib import Path
 import time
+import math
 
 base_dir = Path(__file__).resolve().parent
 db_dir = base_dir / "Wynncraft Online Database"
@@ -20,7 +21,7 @@ async def get_online_members(wynn):
     if o_json is None:
         raise Exception("Wynncraft Data returned as None.")
 
-    current_time = int(time.monotonic())  # It is immune to changes
+    current_time = int(time.time())
     output_path = db_dir / f"{current_time}.json"
 
     with output_path.open("w", encoding="utf-8") as f:
@@ -37,18 +38,18 @@ async def main():
     Runs every 5 minutes due to API key rate limits.
     """
     interval = 300
-    while True:    
-    start_time = time.monotonic()
+    print('Tracker Started')
+    while True:
+         now = time.time()
+         next_run = (math.floor(now / interval) + 1) * interval
+
+        await asyncio.sleep(next_run - now)
         try:
             wynn = await WynnAPI.api()
-            
             await get_online_members(wynn)
         except Exception as e:
             print("Error Collecting Data")
             print(e)
-        finally:
-            elapsed_time = start_time - time.monotonic()
-            await asyncio.sleep(interval - elapsed_time)  # 5 minutes refresh rate
 
 
 if __name__ == "__main__":

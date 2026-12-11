@@ -1,4 +1,5 @@
-
+import subprocess
+import sys
 import os
 from pathlib import Path
 
@@ -79,5 +80,14 @@ async def ping(interaction: dc.Interaction):
     await interaction.response.send_message("O-oh, I-I  uh. between 1 and 10000000ms")
 
 if __name__ == "__main__":
-    bot.run(TOKEN)
 
+    tracker = subprocess.Popen([
+         sys.executable,
+        "-m",
+        "tracker.wynnonline"
+    ])
+    try:
+        bot.run(TOKEN)
+    finally:
+        tracker.terminate()
+        tracker.wait()
