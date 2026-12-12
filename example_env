@@ -4,3 +4,5 @@ WYNN_TRACKER='Seperate from main'
 MIGHTY_TOKEN='YOUR_SUDO_PASSWORD'
 # KEEP THESE STUFF SECRET AND NO SHARING
 # Must be linux or mac btw
+# Put these in a .env file and if you wanna do your own stuff.
+# DO NOT COMMIT THE .env FILE. IT WILL HACK YOU
