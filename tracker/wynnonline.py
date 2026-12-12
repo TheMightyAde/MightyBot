@@ -13,7 +13,7 @@ db_dir.mkdir(parents=True, exist_ok=True)
 async def get_online_members(wynn):
     """Fetches API data as a JSON and stores it into a directory."""
     o_json = await wynn.online_players()
-    
+
     try:
         await wynn.close()
     except Exception:
@@ -40,9 +40,8 @@ async def main():
     interval = 300
     print('Tracker Started')
     while True:
-         now = time.time()
-         next_run = (math.floor(now / interval) + 1) * interval
-
+        now = time.time()
+        next_run = (math.floor(now / interval) + 1) * interval
         await asyncio.sleep(next_run - now)
         try:
             wynn = await WynnAPI.api()
