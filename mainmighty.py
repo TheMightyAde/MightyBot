@@ -50,9 +50,12 @@ class MightyBot(commands.Bot):
 
         # Load cogs
         for extension in COGS:
-            await self.load_extension(extension)
-            print(f"Loaded: {extension}")
-
+            try:
+                await self.load_extension(extension)
+                print(f"Loaded: {extension}")
+            except Exception as e:
+                print(f'ERROR LOADING {extension}')
+                print(e)
         # Sync slash commands
 
         synced = await self.tree.sync()
